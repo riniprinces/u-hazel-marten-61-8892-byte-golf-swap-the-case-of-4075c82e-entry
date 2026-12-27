@@ -1,9 +1,9 @@
 import fs from "node:fs";
-
-for (const name of fs.readdirSync("/input")) {
-  const text = fs.readFileSync("/input/" + name, "utf8");
-  const swapped = text.replace(/[a-z]/gi, (letter) => {
-    return letter < "a" ? letter.toLowerCase() : letter.toUpperCase();
-  });
-  fs.writeFileSync("/output/" + name.slice(0, -3) + ".out", swapped);
+const [entry] = fs.readdirSync("/input");
+const data = fs.readFileSync("/input/" + entry);
+for (let i = 0; i < data.length; i++) {
+  const byte = data[i];
+  const letter = (byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122);
+  if (letter) data[i] = byte ^ 32;
 }
+fs.writeFileSync("/output/" + entry.replace(".in", ".out"), data);
